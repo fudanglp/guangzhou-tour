@@ -4,16 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>广州景点地图</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#203b39;font:16px/1.6 'Inter','Noto Sans CJK SC',sans-serif}main{display:grid;grid-template-columns:330px 1fr;height:100dvh}aside{overflow:auto;padding:32px 24px;border-right:1px solid #ddd6c8}h1{font: bold 34px/1.3 'Noto Serif CJK SC',serif;margin:0 0 6px}header p{font-size:14px;color:#58655e;margin:4px 0 18px}label{font-size:13px}select{display:block;width:100%;border:1px solid #929c8c;border-radius:6px;background:#fffdf6;padding:8px;font:inherit;color:inherit;margin:4px 0 20px}h2{font-size:15px;margin:16px 0 4px;color:#765737}button{font:inherit;color:inherit;cursor:pointer}nav button{display:flex;align-items:center;gap:9px;text-align:left;border:0;background:transparent;width:100%;padding:4px 0}nav button:hover,nav button:focus{background:#e5eadc}nav button span{display:inline-grid;place-items:center;min-width:26px;border-radius:4px;color:white;font:600 13px/22px monospace}#canvas{position:relative;min-height:0}#map{height:100%;width:100%}#notice{position:absolute;left:12px;top:12px;padding:8px 14px;background:white;border-radius:5px}#notice[hidden]{display:none}#detail{position:absolute;right:16px;top:16px;width:min(315px,90%);max-height:80%;overflow:auto;background:#fffdf7;padding:16px;border-radius:8px;box-shadow:0 4px 22px #183b3726}#detail img{width:100%;max-height:145px;object-fit:contain;background:#eee9dc}#detail p{font-size:14px}#detail button{float:right;border:none;background:#e8e9df}#detail h2{font-size:20px;margin:0 0 8px}a{color:#215c54}@media(max-width:700px){main{display:flex;flex-direction:column}aside{height:30dvh;padding:12px 16px}h1{font-size:23px}#canvas{flex:1}select{margin-bottom:6px}header p{margin:0}}
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#203b39;font:16px/1.6 'Inter','Noto Sans CJK SC',sans-serif}main{display:grid;grid-template-columns:330px 1fr;height:100dvh}aside{overflow:auto;padding:32px 24px;border-right:1px solid #ddd6c8}h1{font: bold 34px/1.3 'Noto Serif CJK SC',serif;margin:0 0 6px}header p{font-size:14px;color:#58655e;margin:4px 0 18px}label{font-size:13px}select{display:block;width:100%;border:1px solid #929c8c;border-radius:6px;background:#fffdf6;padding:8px;font:inherit;color:inherit;margin:4px 0 20px}button{font:inherit;color:inherit;cursor:pointer}nav{display:grid;gap:2px}nav button{display:grid;grid-template-columns:10px 1fr;grid-template-rows:auto auto;column-gap:9px;text-align:left;border:0;background:transparent;width:100%;padding:7px 4px;border-radius:4px}nav button:hover,nav button:focus{background:#e5eadc}nav button span{grid-row:1 / span 2;align-self:center;width:8px;height:8px;border-radius:50%}nav button strong{font-size:15px;font-weight:600}nav button small{font-size:12px;color:#68766d}#canvas{position:relative;min-height:0}#map{height:100%;width:100%}#notice{position:absolute;left:12px;top:12px;padding:8px 14px;background:white;border-radius:5px}#notice[hidden]{display:none}#detail{position:absolute;right:16px;top:16px;width:min(315px,90%);max-height:80%;overflow:auto;background:#fffdf7;padding:16px;border-radius:8px;box-shadow:0 4px 22px #183b3726}#detail img{width:100%;max-height:145px;object-fit:contain;background:#eee9dc}#detail p{font-size:14px}#detail button{float:right;border:none;background:#e8e9df}#detail h2{font-size:20px;margin:0 0 8px}#detail h3{font-size:16px;margin:16px 0 4px}a{color:#215c54}@media(max-width:700px){main{display:flex;flex-direction:column}aside{height:35dvh;padding:12px 16px}h1{font-size:23px}#canvas{flex:1}select{margin-bottom:6px}header p{margin:0}}
+#return-link{position:sticky;top:0;z-index:1;display:block;width:fit-content;background:#faf7ef;padding:4px 8px;margin:0 0 8px -8px;border-radius:4px;font-size:14px}
 </style></head>
-<body><main><aside><header><h1>广州景点地图</h1><p>西关早茶、老城街巷与珠江两岸</p></header><label>查看片区<select id="area"><option value="">全城总览</option></select></label><nav aria-label="景点"></nav></aside><section id="canvas"><div id="map" aria-label="百度地图"></div><div id="notice" role="status">正在加载百度地图…</div><article id="detail" hidden></article></section></main>
+<body><main><aside><a id="return-link" href="web/site/">← 返回攻略首页</a><header><h1>广州景点地图</h1><p>西关早茶、老城街巷与珠江两岸</p></header><label>查看片区<select id="area"><option value="">全城总览</option></select></label><nav aria-label="景点"></nav></aside><section id="canvas"><div id="map" aria-label="百度地图"></div><div id="notice" role="status">正在加载百度地图…</div><article id="detail" hidden></article></section></main>
 <script>
 const area = document.querySelector('#area');
 const nav = document.querySelector('nav');
 const detail = document.querySelector('#detail');
 const notice = document.querySelector('#notice');
 const colors = {'西关与沙面':'#17695d','越秀老城':'#92532e','珠江新城与广州塔':'#305887','长洲岛':'#853e55'};
-let places, map;
+const returnLink = document.querySelector('#return-link');
+if (document.referrer) {
+  const previous = new URL(document.referrer);
+  const site = new URL(returnLink.href);
+  if (previous.origin === site.origin && previous.pathname.startsWith(site.pathname)) {
+    returnLink.href = previous.href;
+    returnLink.textContent = '← 返回攻略';
+    returnLink.addEventListener('click', event => {
+      if (history.length > 1 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  }
+}
+let places, map, previousView;
+const placeLabels = [];
 function point(place) { return new BMap.Point(place.location.lng, place.location.lat); }
 function textNode(tag, text) {
   const el = document.createElement(tag);
@@ -21,9 +38,13 @@ function textNode(tag, text) {
   return el;
 }
 function showPlace(p) {
+  if (detail.hidden) previousView = {center:map.getCenter(), zoom:map.getZoom()};
   map.centerAndZoom(point(p), 17);
-  const close = textNode('button','关闭');
-  close.onclick = () => {detail.hidden = true;};
+  const close = textNode('button','返回地图');
+  close.onclick = () => {
+    detail.hidden = true;
+    map.centerAndZoom(previousView.center, previousView.zoom);
+  };
   const img = document.createElement('img');
   img.src = p.image.file;
   img.alt = p.image.caption;
@@ -32,40 +53,83 @@ function showPlace(p) {
   link.target = '_blank';
   link.rel = 'noopener';
   detail.replaceChildren(close,textNode('h2',p.name),img,textNode('small',p.image.caption),textNode('p',`${p.itinerary} · ${p.visit_minutes.join('–')} 分钟`),textNode('p',p.description),textNode('p',p.history),textNode('p',p.access),link);
+  if (p.modern_history?.length) {
+    detail.append(textNode('h3','对应的近代史'));
+    for (const event of p.modern_history) {
+      const source = textNode('a',event.title);
+      source.href = event.source;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      detail.append(source,textNode('p',`${event.relation} · ${event.note}`));
+    }
+  }
+  detail.scrollTop = 0;
   detail.hidden = false;
 }
-function addLabel(position,text,color,action,offset) {
-  const label = new BMap.Label(text,{position,offset:new BMap.Size(...offset)});
-  label.setStyle({background:color,color:'#fff',border:'2px solid #fff',borderRadius:'6px',padding:'4px 8px',font:'bold 14px/20px sans-serif',boxShadow:'0 2px 6px #0004',cursor:'pointer'});
+function addPlaceLabel(place, color) {
+  const position = point(place);
+  const label = new BMap.Label(place.name, {position});
+  label.setStyle({background:'#fffef9', color, border:`1px solid ${color}`, borderRadius:'5px',
+    padding:'2px 7px', font:'600 13px/20px sans-serif', whiteSpace:'nowrap', cursor:'pointer'});
+  const leader = new BMap.Polyline([position,position], {strokeColor:color, strokeWeight:2, enableClicking:false});
+  map.addOverlay(leader);
   map.addOverlay(label);
-  label.addEventListener('click',action);
+  label.addEventListener('click', () => showPlace(place));
+  placeLabels.push({position,label,leader});
+}
+function arrangeLabels() {
+  const occupied = [];
+  const size = map.getSize();
+  for (const {position,label,leader} of placeLabels) {
+    const origin = map.pointToPixel(position);
+    // Each Chinese character occupies one em in this label font.
+    const width = label.getContent().length * 13 + 16;
+    const height = 26;
+    const right = origin.x + 5;
+    const left = origin.x - width - 5;
+    let best = null;
+    const visible = origin.x >= 0 && origin.y >= 0 && origin.x < size.width && origin.y < size.height;
+    for (let row = 0; row <= placeLabels.length; row++) {
+      for (const shift of row ? [-row,row] : [0]) {
+        for (const start of [right,left]) {
+          const x = visible ? Math.max(4,Math.min(start,size.width-width-4)) : start;
+          const y = origin.y - height/2 + shift*(height+4);
+          if (visible && (y < 4 || y+height > size.height-4)) continue;
+          if (occupied.some(r=>x < r.x+r.width+4 && x+width+4 > r.x && y < r.y+height+3 && y+height+3 > r.y)) continue;
+          best = {x,y,width};
+          break;
+        }
+        if (best) break;
+      }
+      if (best) break;
+    }
+    const {x,y} = best || {x:right,y:origin.y-height/2};
+    if (visible) occupied.push({x,y,width});
+    label.setOffset(new BMap.Size(x-origin.x,y-origin.y));
+    const end = new BMap.Pixel(Math.max(x,Math.min(origin.x,x+width)),Math.max(y,Math.min(origin.y,y+height)));
+    leader.setPath([position,map.pixelToPoint(end)]);
+  }
 }
 function render() {
   detail.hidden = true;
   nav.replaceChildren();
+  placeLabels.length = 0;
   map.clearOverlays();
   const shown = places.filter(p=>!area.value || p.area===area.value);
   const points = shown.map(point);
   const view = map.getViewport(points,{margins:[70,160,70,60]});
   map.centerAndZoom(view.center,Math.min(view.zoom,17));
-  for (const group of Object.keys(colors)) {
-    const members = shown.filter(p=>p.area===group);
-    if (!members.length) continue;
-    nav.append(textNode('h2',group));
-    if (!area.value) {
-      addLabel(point(members[0]),group==='长洲岛'?'黄埔军校 · 长洲岛':group,colors[group],()=>{area.value=group;render();},[-12,-12]);
-    }
-    for (const p of members) {
-      const n = String(places.indexOf(p)+1).padStart(2,'0');
-      const btn = document.createElement('button');
-      const badge = textNode('span',n);
-      badge.style.background=colors[group];
-      btn.append(badge,document.createTextNode(p.name));
-      btn.onclick=()=>{if(!area.value){area.value=group;render();}showPlace(p);};
-      nav.append(btn);
-      if (area.value) addLabel(point(p),n,colors[group],()=>showPlace(p),[-15,-13]);
-    }
+  for (const p of shown) {
+    const btn = document.createElement('button');
+    const badge = document.createElement('span');
+    const color = colors[p.area] || '#53635b';
+    badge.style.background=color;
+    btn.append(badge,textNode('strong',p.name),textNode('small',`${p.area} · ${p.itinerary}`));
+    btn.onclick=()=>showPlace(p);
+    nav.append(btn);
+    addPlaceLabel(p,color);
   }
+  arrangeLabels();
 }
 async function start() {
   const [config,data] = await Promise.all(['.config','places.json'].map(async file=>{
@@ -82,6 +146,7 @@ async function start() {
     map.enableScrollWheelZoom();
     map.addControl(new BMap.NavigationControl({anchor:BMAP_ANCHOR_BOTTOM_RIGHT}));
     map.addControl(new BMap.ScaleControl());
+    for (const event of ['zoomend','moveend','resize']) map.addEventListener(event,arrangeLabels);
     area.onchange=render;
     render(); clearTimeout(timer);notice.hidden=true;
   };

@@ -22,17 +22,18 @@ def rel(target, directory):
     return os.path.relpath(target, directory)
 
 
-def page(route, title, content):
+def page(route, title, content, stylesheet=None):
     directory = OUT / route
     directory.mkdir(parents=True, exist_ok=True)
     nav = [('行程', OUT), ('景点', OUT / 'places'), ('广州历史', OUT / 'history'), ('地图', ROOT / 'map.html')]
     links = ''.join(f'<a href="{rel(target,directory)}">{label}</a>' for label, target in nav)
-    (directory / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 广州两日</title><link rel="stylesheet" href="{rel(WEB/'style.css',directory)}"><header><a class="brand" href="{rel(OUT,directory)}">广州两日</a><nav>{links}</nav></header><main>{content}</main></html>''')
+    extra_css = f'<link rel="stylesheet" href="{rel(WEB/stylesheet, directory)}">' if stylesheet else ''
+    (directory / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 广州两日</title><link rel="stylesheet" href="{rel(WEB/'style.css',directory)}">{extra_css}<header><a class="brand" href="{rel(OUT,directory)}">广州两日</a><nav>{links}</nav></header><main>{content}</main></html>''')
 
 
-def article(path, route):
+def render_markdown(path, route, text):
     parser = MarkdownIt('commonmark', {'html': True}).enable('table')
-    tokens = parser.parse(path.read_text())
+    tokens = parser.parse(text)
     for block in tokens:
         for token in block.children or []:
             attribute = {'image': 'src', 'link_open': 'href'}.get(token.type)
@@ -47,12 +48,81 @@ def article(path, route):
             token.attrSet(attribute, rel(target, OUT / route) + ('#' + url.fragment if url.fragment else ''))
             if token.type == 'image':
                 token.attrSet('loading', 'lazy')
-    return '<article>' + parser.renderer.render(tokens, parser.options, {}) + '</article>'
+    if route.startswith('history/'):
+        # The whole plate opens at its local resolution, including archival map lettering.
+        render_image = parser.renderer.rules['image']
+        def linked_plate(tokens, index, options, env):
+            image = render_image(tokens, index, options, env)
+            src = escape(tokens[index].attrGet('src'), quote=True)
+            return f'<a class="plate-link" href="{src}">{image}</a>'
+        parser.renderer.rules['image'] = linked_plate
+    return parser.renderer.render(tokens, parser.options, {})
+
+
+# spine title, scope, and cloth color for each volume
+volumes = {
+    '时间线': ('广州城纪', '公元前214年 — 2010年', 'chronicle'),
+    '广州近代史': ('广州近代史', '1840 — 1949', 'modern'),
+    '近代史与景点': ('近代史与景点', '七处现场的步行笔记', 'walks'),
+    '人物': ('人物', '从留下的实物与建筑读人', 'people'),
+    '事件': ('事件', '1757 — 1957', 'events'),
+    '地点': ('地点', '从荔湾到珠江两岸', 'sites'),
+}
+
+
+def timeline_entries(manuscript, route, body):
+    entries = []
+    for event in body.strip().removeprefix('### ').split('\n### '):
+        heading, prose = event.split('\n', 1)
+        date, subject = heading.split(' · ', 1)
+        entries.append(f'<div class="entry"><p class="date">{escape(date)}</p><h3>{escape(subject)}</h3>'
+                       + render_markdown(manuscript, route, prose) + '</div>')
+    return ''.join(entries)
+
+
+def history_book(manuscript, route):
+    volume = manuscript.stem
+    title, scope, theme = volumes[volume]
+    intro, *chapters = manuscript.read_text().strip().split('\n## ')
+    _, _, intro = intro.partition('\n')
+    contents, leaves = [], []
+    for number, chapter in enumerate(chapters, 1):
+        heading, body = chapter.split('\n', 1)
+        label, subject = heading.split(' · ', 1)
+        chapter_key = f'era-{number}'
+        menu = subject if volume == '近代史与景点' else label
+        hint = subject if theme in ('chronicle', 'events') else ''
+        contents.append(f'<a href="#{chapter_key}"><span>{escape(menu)}</span><small>{escape(hint)}</small></a>')
+        if theme == 'chronicle':
+            text = timeline_entries(manuscript, route, body)
+        else:
+            text = '<div class="chapter-text">' + render_markdown(manuscript, route, body) + '</div>'
+        previous = f'<a href="#era-{number-1}">← 上一章</a>' if number > 1 else ''
+        following = f'<a href="#era-{number+1}">下一章 →</a>' if number < len(chapters) else '<a href="#era-1">回到卷首 ↑</a>'
+        leaves.append(f'<section class="leaf" id="{chapter_key}" tabindex="-1" aria-label="{escape(heading)}">'
+                      f'<div class="running"><span>{escape(label)}</span><span>{number:02d} / {len(chapters):02d}</span></div>'
+                      f'<h2>{escape(subject)}</h2>{text}<nav class="turn" aria-label="翻章">{previous}{following}</nav></section>')
+    shelf = []
+    for name, (spine, _, _) in volumes.items():
+        target = 'history/' if name == '时间线' else docs[ROOT / f'history/{name}.md']
+        state = ' aria-current="page"' if name == volume else ''
+        shelf.append(f'<a href="{rel(OUT/target, OUT/route)}"{state}>{spine}</a>')
+    introduction = render_markdown(manuscript, route, intro) if intro.strip() else ''
+    return ('<nav class="shelf" aria-label="广州历史各卷">'+''.join(shelf)+'</nav>'
+            + f'<div class="book {theme}"><aside class="binding"><div class="imprint">广州历史</div><h1>{title}</h1>'
+            + f'<p class="span-years">{scope}</p><nav class="eras" aria-label="本卷目录">'
+            + ''.join(contents) + '</nav></aside><div class="leaves">' + ''.join(leaves) + '</div></div>'
+            + (f'<aside class="afterword">{introduction}</aside>' if introduction else '')
+            + f'<script src="{rel(WEB/"history.js", OUT/route)}"></script>')
 
 
 for path, route in docs.items():
-    if route != 'places/':
-        page(route, path.read_text().splitlines()[0].lstrip('# '), article(path,route))
+    if route.startswith('history/'):
+        manuscript = ROOT/'history/时间线.md' if route == 'history/' else path
+        page(route, volumes[manuscript.stem][0], history_book(manuscript, route), 'history.css')
+    elif route != 'places/':
+        text = path.read_text()
+        page(route, text.splitlines()[0].lstrip('# '), '<article>' + render_markdown(path,route,text) + '</article>')
 
 
 def cards(items, directory):

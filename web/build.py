@@ -1,6 +1,8 @@
 """Build the local walking guide from the project's curated Markdown and JSON."""
 import json
 import os
+from functools import cache
+from shutil import copyfile
 from html import escape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -9,26 +11,55 @@ from markdown_it import MarkdownIt
 
 WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
-OUT = WEB / 'site'
-places = json.loads((ROOT / 'places.json').read_text())['places']
+STAGING = WEB / '.generated' / os.environ.get('GUIDE_VITE_COMMAND', 'build')
+OUT = STAGING / 'pages'
+PUBLIC = STAGING / 'public'
+DATA = ROOT / 'data'
+places = json.loads((DATA / 'places.json').read_text())['places']
 by_id = {p['id']: p for p in places}
 docs = {ROOT / 'data' / p['name'] / 'README.md': f"places/{p['id']}/" for p in places}
 for path in (ROOT / 'history').glob('*.md'):
     docs[path] = 'history/' if path.stem == 'README' else f'history/{path.stem}/'
 docs[ROOT / 'data/README.md'] = 'places/'
+page_directories = {OUT, *(OUT / route for route in docs.values())}
+
+
+@cache
+def publish_asset(source):
+    relative = source.relative_to(ROOT)
+    destination = PUBLIC / relative
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    copyfile(source, destination)
+    return OUT / relative
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+PUBLIC.mkdir(parents=True, exist_ok=True)
+for name in ('map.html', 'style.css', 'history.css', 'history.js'):
+    copyfile(WEB / name, OUT / name)
+copyfile(DATA / 'places.json', PUBLIC / 'places.json')
+copyfile(DATA / 'maps/map-overview.png', PUBLIC / 'map-overview.png')
+config_path = ROOT / '.config'
+browser_key = os.environ.get('BAIDU_MAP_AK')
+if browser_key is None and config_path.is_file():
+    browser_key = json.loads(config_path.read_text()).get('baiduMapAk')
+(PUBLIC / 'map-config.json').write_text(json.dumps({'baiduMapAk': browser_key or ''}))
+for place in places:
+    publish_asset(ROOT / place['image']['file'])
 
 
 def rel(target, directory):
-    return os.path.relpath(target, directory)
+    address = os.path.relpath(target, directory)
+    return address + '/' if target in page_directories else address
 
 
 def page(route, title, content, stylesheet=None):
     directory = OUT / route
     directory.mkdir(parents=True, exist_ok=True)
-    nav = [('行程', OUT), ('景点', OUT / 'places'), ('广州历史', OUT / 'history'), ('地图', ROOT / 'map.html')]
+    nav = [('行程', OUT), ('景点', OUT / 'places'), ('广州历史', OUT / 'history'), ('地图', OUT / 'map.html')]
     links = ''.join(f'<a href="{rel(target,directory)}">{label}</a>' for label, target in nav)
-    extra_css = f'<link rel="stylesheet" href="{rel(WEB/stylesheet, directory)}">' if stylesheet else ''
-    (directory / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 广州两日</title><link rel="stylesheet" href="{rel(WEB/'style.css',directory)}">{extra_css}<header><a class="brand" href="{rel(OUT,directory)}">广州两日</a><nav>{links}</nav></header><main>{content}</main></html>''')
+    extra_css = f'<link rel="stylesheet" href="{rel(OUT/stylesheet, directory)}">' if stylesheet else ''
+    (directory / 'index.html').write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 广州两日</title><link rel="stylesheet" href="{rel(OUT/'style.css',directory)}">{extra_css}<header><a class="brand" href="{rel(OUT,directory)}">广州两日</a><nav>{links}</nav></header><main>{content}</main></html>''')
 
 
 def render_markdown(path, route, text):
@@ -45,7 +76,12 @@ def render_markdown(path, route, text):
             target = (path.parent / unquote(url.path)).resolve()
             if target in docs:
                 target = OUT / docs[target]
-            token.attrSet(attribute, rel(target, OUT / route) + ('#' + url.fragment if url.fragment else ''))
+            else:
+                target = publish_asset(target)
+            address = rel(target, OUT / route)
+            if token.type == 'image':
+                address = '/' + target.relative_to(OUT).as_posix()
+            token.attrSet(attribute, address + ('#' + url.fragment if url.fragment else ''))
             if token.type == 'image':
                 token.attrSet('loading', 'lazy')
     if route.startswith('history/'):
@@ -53,7 +89,7 @@ def render_markdown(path, route, text):
         render_image = parser.renderer.rules['image']
         def linked_plate(tokens, index, options, env):
             image = render_image(tokens, index, options, env)
-            src = escape(tokens[index].attrGet('src'), quote=True)
+            src = escape(rel(OUT / tokens[index].attrGet('src').lstrip('/'), OUT / route), quote=True)
             return f'<a class="plate-link" href="{src}">{image}</a>'
         parser.renderer.rules['image'] = linked_plate
     return parser.renderer.render(tokens, parser.options, {})
@@ -113,7 +149,7 @@ def history_book(manuscript, route):
             + f'<p class="span-years">{scope}</p><nav class="eras" aria-label="本卷目录">'
             + ''.join(contents) + '</nav></aside><div class="leaves">' + ''.join(leaves) + '</div></div>'
             + (f'<aside class="afterword">{introduction}</aside>' if introduction else '')
-            + f'<script src="{rel(WEB/"history.js", OUT/route)}"></script>')
+            + f'<script type="module" src="{rel(OUT/"history.js", OUT/route)}"></script>')
 
 
 for path, route in docs.items():
@@ -130,7 +166,7 @@ def cards(items, directory):
     for p in items:
         name = p['name']
         to = rel(OUT / 'places' / p['id'], directory)
-        img = rel(ROOT / 'data' / name / 'photos/01.jpg', directory)
+        img = '/' + publish_asset(DATA / name / 'photos/01.jpg').relative_to(OUT).as_posix()
         low, high = p['visit_minutes']
         result.append(f'<a class="card" href="{to}"><img src="{img}" loading="lazy" alt="{name}"><span>{name}</span><small>{p["district"]} · {low}–{high} 分钟</small></a>')
     return '<div class="grid">'+''.join(result)+'</div>'
@@ -146,9 +182,9 @@ def place_links(ids):
     return ' → '.join(f'<a href="places/{key}/">{by_id[key]["name"]}</a>' for key in ids)
 
 
-cover = rel(ROOT/'data/恩宁路/photos/01.jpg', OUT)
-home = f'''<section class="hero"><div><p>广州 · 一至两日步行指南</p><h1>第一天，从西关<br>走到沙面</h1><p>早茶之后沿恩宁路的骑楼慢慢走，午后过桥，到沙面树荫下看珠江。</p><a class="action" href="#day1">看第一天路线 ↓</a> <a href="{rel(ROOT/'map.html',OUT)}">打开地图</a></div><figure><img src="{cover}" alt="恩宁路骑楼街景"><figcaption><a href="places/enning/">恩宁路 · 实景照片与出处</a></figcaption></figure></section>
-<section id="day1"><h2>第一天怎么走</h2><p>上午从长寿路站到宝华路喝早茶，经第十甫路进恩宁路，拐入永庆坊。粤剧艺术博物馆就在旁边。午后前往沙面，沿沙面大街走到江边。</p>{cards([by_id[k] for k in ['baohua','enning','yongqing','shamian']],OUT)}<p>沿途加一站　{place_links(['opera'])}　·　<a href="{rel(ROOT/'map-day1.png',OUT)}">查看第一天定位图</a></p><details><summary>只玩一天，傍晚去哪里看广州塔？</summary><p>从黄沙站坐1号线到杨箕，换5号线到珠江新城。跨区移动预留约一小时，沿花城广场向南走到海心沙看塔。</p></details></section>
+cover = '/' + publish_asset(DATA/'恩宁路/photos/01.jpg').relative_to(OUT).as_posix()
+home = f'''<section class="hero"><div><p>广州 · 一至两日步行指南</p><h1>第一天，从西关<br>走到沙面</h1><p>早茶之后沿恩宁路的骑楼慢慢走，午后过桥，到沙面树荫下看珠江。</p><a class="action" href="#day1">看第一天路线 ↓</a> <a href="{rel(OUT/'map.html',OUT)}">打开地图</a></div><figure><img src="{cover}" alt="恩宁路骑楼街景"><figcaption><a href="places/enning/">恩宁路 · 实景照片与出处</a></figcaption></figure></section>
+<section id="day1"><h2>第一天怎么走</h2><p>上午从长寿路站到宝华路喝早茶，经第十甫路进恩宁路，拐入永庆坊。粤剧艺术博物馆就在旁边。午后前往沙面，沿沙面大街走到江边。</p>{cards([by_id[k] for k in ['baohua','enning','yongqing','shamian']],OUT)}<p>沿途加一站　{place_links(['opera'])}　·　<a href="{rel(publish_asset(DATA/'maps/map-day1.png'),OUT)}">查看第一天定位图</a></p><details><summary>只玩一天，傍晚去哪里看广州塔？</summary><p>从黄沙站坐1号线到杨箕，换5号线到珠江新城。跨区移动预留约一小时，沿花城广场向南走到海心沙看塔。</p></details></section>
 <section><h2>第二天怎么选</h2><div class="choices">'''
 for title,desc,ids in [ ('越秀老城','想看建筑和吃小吃，可以上午参观纪念堂，再看北京路街面下的古道。中午走进惠福东路，饭后到文明路。',['memorial','beijing','huifu','wenming']),('长洲岛','对近代史感兴趣，可以为军校留半天。7号线长洲站后还需接驳，馆内留约两小时看校本部、宿舍和政治部。',['academy']),('珠江新城','想看展和夜景，可以下午逛省博，在日落前走到江边。广州塔在南岸，从海心沙便能拍到塔身全貌。',['museum','square','haixin','tower'])]:
     home += f'<div><h3>{title}</h3><p>{desc}</p><p>{place_links(ids)}</p></div>'

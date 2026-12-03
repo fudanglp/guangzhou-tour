@@ -1,6 +1,6 @@
 # guangzhou-tour
 
-[打开广州两日本地网站](http://localhost:8765/web/site/) · [网站内容方案与预览说明](web/README.md)
+[广州两日在线指南](https://guangzhou.glp.ai/) · [打开本地开发版](http://localhost:5173/) · [网站内容方案与预览说明](web/README.md)
 
 ## 第一天 · 西关与沙面
 
@@ -15,11 +15,11 @@
 
 ## 景点资料与地图
 
-[广州景点图文手册](guide.md) 收录 14 处景点、街道和观景点，每处都有历史背景、到访建议、公开配图及出处。[places.json](places.json) 提供相同内容和百度地图 BD-09 坐标、地点 UID、图片原始地址。
+[广州景点图文手册](data/guide.md) 收录 14 处景点、街道和观景点，每处都有历史背景、到访建议、公开配图及出处。[places.json](data/places.json) 提供相同内容和百度地图 BD-09 坐标、地点 UID、图片原始地址。
 
-[全城地图截图](map-overview.png) · [第一天西关与沙面截图](map-day1.png)
+[全城地图截图](data/maps/map-overview.png) · [第一天西关与沙面截图](data/maps/map-day1.png)
 
-在项目目录运行 `python3 -m http.server 8765 --bind 127.0.0.1`，然后打开 [本地互动地图](http://localhost:8765/map.html)。14 个景点会同时以片区配色的景点名称标签 显示在地图上，点名称标签 或侧栏景点可读图文。片区筛选只用于临时聚焦，不影响总览。地图从本地 `.config` 的 `baiduMapAk` 字段读取浏览器端 AK。
+在 `web/` 目录运行 `npm run dev` 后即可打开[本地互动地图](http://localhost:5173/map.html)。14 个景点会同时以片区配色的景点名称标签 显示在地图上，点名称标签 或侧栏景点可读图文。片区筛选只用于临时聚焦，不影响总览。构建时从 `BAIDU_MAP_AK` 或本地 `.config` 读取浏览器端 AK。
 
 [按景点浏览图文档案](data/README.md)。每个目录包含独立攻略、三张高清实景照片、一张报道配图和一张标出景点位置的百度地图。
 

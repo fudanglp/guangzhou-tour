@@ -1,0 +1,519 @@
+{
+  "city": "广州",
+  "checked_on": "2026-12-03",
+  "coordinate_source": "百度地图 JavaScript API LocalSearch，街道与街区使用代表点",
+  "places": [
+    {
+      "id": "baohua",
+      "name": "宝华路",
+      "district": "荔湾",
+      "area": "西关与沙面",
+      "itinerary": "第一天",
+      "visit_minutes": [
+        60,
+        90
+      ],
+      "description": "长寿路站出来，沿宝华路向南走，就能把西关早茶和街坊小吃安排在同一条线上。想坐下来慢慢吃，可以先找附近茶楼点虾饺、干蒸和一壶茶。若更想边走边吃，云吞面、凉拌鱼皮和冰室甜品都适合在这一带找。",
+      "history": "宝华路曾把西关住宅街巷与第十甫一带的商铺连在一起。街区保护规划把巷门、麻石板街巷和历史水系都列入保护对象。吃完从热闹的主街拐进一条横巷，街道的宽窄和房屋的尺度会一下子变得清楚。",
+      "access": "地铁长寿路站步行，地图标街道位置。早茶用时已计入建议停留时间。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.248565,
+        "lat": 23.124865,
+        "poi_name": "宝华路",
+        "baidu_uid": "193ae82139342d808bfc06ac",
+        "address": "广东省广州市荔湾区"
+      },
+      "image": {
+        "file": "data/宝华路/photos/report.jpg",
+        "caption": "广州日报新花城报道所载的宝华路街区建筑控高图，可辨认主街与两侧支巷。",
+        "original_url": "https://huacheng.gz-cmc.com/upload/news/image/2021/07/21/c7e377b71aef4eceba9eb5aee555f03f.jpg",
+        "article_url": "https://huacheng.gz-cmc.com/pages/2021/07/21/c0e022e72db14198a121e0bfc45f6b30.html"
+      },
+      "sources": [
+        {
+          "title": "西关腹地三大历史文化街区，将这样保护利用！",
+          "url": "https://huacheng.gz-cmc.com/pages/2021/07/21/c0e022e72db14198a121e0bfc45f6b30.html"
+        },
+        {
+          "title": "没来过广州都想不到，筷子居然能这么用！吃货已跪",
+          "url": "https://huacheng.gz-cmc.com/pages/2024/10/04/3e4e570f13884c2f969aefb05090e148.html"
+        }
+      ]
+    },
+    {
+      "id": "enning",
+      "name": "恩宁路",
+      "district": "荔湾",
+      "area": "西关与沙面",
+      "itinerary": "第一天",
+      "visit_minutes": [
+        30,
+        45
+      ],
+      "description": "从第十甫路方向进入恩宁路，适合贴着骑楼下的廊道慢慢走。抬头看连续的楼层、窗楣和招牌，再回望整排柱廊，很容易看出楼上居住、楼下临街做生意的空间关系。",
+      "history": "恩宁路一带与广州粤剧艺人的生活和行当往来关系密切。广州日报刊出的改造前照片里，骑楼旁还挤着纵横的小巷。今天沿街面向永庆坊走，同一段路可以同时读到传统商住街道和近年的街区修缮。",
+      "access": "从宝华路南段经第十甫路步行衔接。地图标恩宁路街道。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.246294,
+        "lat": 23.119635,
+        "poi_name": "恩宁路",
+        "baidu_uid": "2bc31b2863e9afa5fbdc8589",
+        "address": "广东省广州市荔湾区"
+      },
+      "image": {
+        "file": "data/恩宁路/photos/report.jpg",
+        "caption": "恩宁路街景，黄亦民摄于2016年。图载广州日报大洋网。",
+        "original_url": "https://dayooimg.dayoo.com/www/202610/25/55016651_fbfae802-6527-487a-aafc-416f8c7007d7.jpg",
+        "article_url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+      },
+      "sources": [
+        {
+          "title": "开街10年，永庆坊的“顶流之路” | 广州永庆坊开街十周年①_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+        }
+      ]
+    },
+    {
+      "id": "yongqing",
+      "name": "永庆坊",
+      "district": "荔湾",
+      "area": "西关与沙面",
+      "itinerary": "第一天",
+      "visit_minutes": [
+        40,
+        60
+      ],
+      "description": "永庆坊藏在恩宁路骑楼背后。进永庆大街看门楼和宅门，再沿支巷走到水边，会比沿商铺直走更有意思。喜欢拍建筑，可以把门框、趟栊和巷子的纵深放在同一个画面里。",
+      "history": "2016年，永庆坊一期对外开放。报道中2007年的旧照记录了拥挤的民居、窄巷和隔着趟栊门看报的街坊。把这些照片与眼前的铺面、整修后的水岸对照，就能看出十年间街区用途怎样改变。",
+      "access": "自恩宁路步行进入。与粤剧艺术博物馆相邻，两个地点可以连逛。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.243941,
+        "lat": 23.12061,
+        "poi_name": "永庆坊",
+        "baidu_uid": "628ba195b6f51a62c8213daa",
+        "address": "广州市荔湾区恩宁路99号"
+      },
+      "image": {
+        "file": "data/永庆坊/photos/report.jpg",
+        "caption": "广州日报2026年回访时刊出的永庆坊街景。",
+        "original_url": "https://dayooimg.dayoo.com/www/202610/25/55016651_9d1fb31e-3b31-4579-bc0c-bdc3a22842f0.jpg",
+        "article_url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+      },
+      "sources": [
+        {
+          "title": "开街10年，永庆坊的“顶流之路” | 广州永庆坊开街十周年①_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+        }
+      ]
+    },
+    {
+      "id": "opera",
+      "name": "粤剧艺术博物馆",
+      "district": "荔湾",
+      "area": "西关与沙面",
+      "itinerary": "第一天可选",
+      "visit_minutes": [
+        45,
+        75
+      ],
+      "description": "博物馆把粤剧展陈放在一座临水的岭南园林里。可以先绕水院看戏台、回廊和屋脊，再进展厅看戏服与舞台用具，想象衣饰的颜色和轮廓在台上怎样帮助观众辨认角色。",
+      "history": "荔湾长期聚集粤剧艺人，也有街坊自组、唱曲伴奏的“私伙局”。博物馆于2016年落成，让舞台表演背后的行业记忆有了固定的展示空间。在这里听曲和到恩宁路看艺人生活过的街区，可以放在一起理解。",
+      "access": "从永庆坊步行。想看演出，另查馆方当日节目与开放安排。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.244872,
+        "lat": 23.121243,
+        "poi_name": "粤剧艺术博物馆",
+        "baidu_uid": "c86e28997f58e625f21937c4",
+        "address": "广州市荔湾区恩宁路127号"
+      },
+      "image": {
+        "file": "data/粤剧艺术博物馆/photos/report.jpg",
+        "caption": "永庆大街片区与落成的粤剧艺术博物馆，黄亦民摄于2016年。",
+        "original_url": "https://dayooimg.dayoo.com/www/202610/25/55016651_46a954e3-1198-41ce-9de1-1d62fc782610.jpg",
+        "article_url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+      },
+      "sources": [
+        {
+          "title": "开街10年，永庆坊的“顶流之路” | 广州永庆坊开街十周年①_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202610/25/139995_55016651.htm"
+        },
+        {
+          "title": "西关沃土，粤韵新生！广州荔湾持续建设粤剧粤曲文化生态保护区_广州日报大洋网",
+          "url": "https://news.dayoo.com/gzrbrmt/202512/29/170615_54911378.htm"
+        }
+      ]
+    },
+    {
+      "id": "shamian",
+      "name": "沙面岛",
+      "district": "荔湾",
+      "area": "西关与沙面",
+      "itinerary": "第一天",
+      "visit_minutes": [
+        60,
+        100
+      ],
+      "description": "从黄沙方向过桥上岛，先沿沙面大街辨认银行、洋行和领事机构旧址，再转到南侧沿江步道。岛内树冠高、建筑退后，慢慢走能看到拱廊、柱式、山花等不同立面细节。",
+      "history": "沙面原是珠江边的沙洲，19世纪中叶后被划作英、法租界。今天成片的西式建筑和规整街网，与当时的殖民管理和对外贸易直接相关。沿街铭牌上的机构名称比单看建筑风格更能说明这段历史。",
+      "access": "可从黄沙站步行过桥。地图标岛内代表点，参观以公共街道及江岸为主。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.251211,
+        "lat": 23.112715,
+        "poi_name": "沙面岛",
+        "baidu_uid": "5211d21947800e417dc8761e",
+        "address": "广东省广州市荔湾区沙面北街53~54号"
+      },
+      "image": {
+        "file": "data/沙面岛/photos/report.jpg",
+        "caption": "沙面大街万国宝通银行旧址，新华社2024年4月报道配图。",
+        "original_url": "https://www.news.cn/politics/20240424/f4ace8da3c1a451b8c95a8c32981e3c3/20240424b4d4d17714d84a33934150737dfdecd5_420fc3f2b9424d4b911b63edee4ec318.JPG",
+        "article_url": "https://www.news.cn/politics/20240424/f4ace8da3c1a451b8c95a8c32981e3c3/c.html"
+      },
+      "sources": [
+        {
+          "title": "文化中国行·老街故事丨广州沙面焕新记-新华网",
+          "url": "https://www.news.cn/politics/20240424/f4ace8da3c1a451b8c95a8c32981e3c3/c.html"
+        }
+      ]
+    },
+    {
+      "id": "memorial",
+      "name": "广州中山纪念堂",
+      "district": "越秀",
+      "area": "越秀老城",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        45,
+        60
+      ],
+      "description": "从南侧广场正面看八角形主体和蓝色琉璃瓦，再走近看屋檐下的“天下为公”。若当天能入堂，值得进观众厅抬头看大跨度屋顶，然后回到庭园看木棉与建筑的尺度。",
+      "history": "为纪念孙中山，广州民众和海外华侨集资兴建纪念堂，由吕彦直设计，1931年落成。建筑把传统纪念建筑的屋顶与能容纳大型集会的现代礼堂结合起来，今天仍举办演出和公共活动。",
+      "access": "地铁纪念堂站步行。演出会影响入堂参观，可与北京路安排在同一上午。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.27118,
+        "lat": 23.139096,
+        "poi_name": "中山纪念堂",
+        "baidu_uid": "323b7bfa27cd1ad816a19044",
+        "address": "广东省广州市越秀区东风中路299号"
+      },
+      "image": {
+        "file": "data/广州中山纪念堂/photos/report.jpg",
+        "caption": "纪念堂园内木棉树下的儿童绘画活动，新华社报道配图，受访者供图。",
+        "original_url": "https://www.news.cn/politics/2023-04/17/1129529116_16816977950171n.jpg",
+        "article_url": "https://www.news.cn/politics/2023-04/17/c_1129529116.htm"
+      },
+      "sources": [
+        {
+          "title": "“吕彦直与中山纪念建筑”展览暨学术活动在广州中山纪念堂启幕",
+          "url": "https://xxsb.gz-cmc.com/pages/2026/11/09/6a9b9a735ce44208985f26dc20e254d4.html"
+        },
+        {
+          "title": "“英雄花开英雄城” 广州红色文化活动凝聚高质量发展力量-新华网",
+          "url": "https://www.news.cn/politics/2023-04/17/c_1129529116.htm"
+        }
+      ]
+    },
+    {
+      "id": "beijing",
+      "name": "北京路千年古道遗址",
+      "district": "越秀",
+      "area": "越秀老城",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        25,
+        40
+      ],
+      "description": "北京路最值得停下来的地方就在脚下。站在玻璃罩旁，从上向下找不同方向、不同材料的铺路层。北段看道路，南段看拱北楼基址，走几步就能比较古城主街和门楼的关系。",
+      "history": "2002年步行街整修时，考古人员在北段发现从唐代至民国叠压的11层路面，南段则有北宋至明清的5层建筑基址。遗址于2003年原址开放，今天的商业街仍沿用这条延续千年的城市轴线。",
+      "access": "地铁公园前站步行。日间更方便看清说明牌，午饭可接惠福东路。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.275224,
+        "lat": 23.131262,
+        "poi_name": "千年古道遗址",
+        "baidu_uid": "d219bb1d5a404f8bf50e773c",
+        "address": "广州市越秀区中山四路与北京路交叉口南100米"
+      },
+      "image": {
+        "file": "data/北京路千年古道遗址/photos/report.jpg",
+        "caption": "北京路文化旅游区展示的古道路面剖面。",
+        "original_url": "https://www.beijinglu.yuexiu.gov.cn/data/cms/album/16771/original/2018101911522811.jpg",
+        "article_url": "https://www.beijinglu.yuexiu.gov.cn/bjl/pc_bjl/lydl_bjl/jd_bjl/qnsy_bjl/20181116/detail-208456.shtml"
+      },
+      "sources": [
+        {
+          "title": "北京路文化旅游区 · 北京路千年古道遗址",
+          "url": "https://www.beijinglu.yuexiu.gov.cn/bjl/pc_bjl/lydl_bjl/jd_bjl/qnsy_bjl/20181116/detail-208456.shtml"
+        },
+        {
+          "title": "潮气十足！带你打卡“新装”北京路_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202009/26/139995_54435421.htm"
+        }
+      ]
+    },
+    {
+      "id": "huifu",
+      "name": "惠福东路",
+      "district": "越秀",
+      "area": "越秀老城",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        40,
+        60
+      ],
+      "description": "从北京路拐进惠福东路，就能把午餐放在两站步行之间。想坐下吃一餐可以找煲仔饭或啫啫煲，想留肚子去文明路吃甜品，可以两人分一份虾籽捞面或凉拌鱼皮。",
+      "history": "这里的饮食街是从北京路周边商铺逐步聚起来的，店铺向教育路、广州起义路方向延伸。惠福美食花街入选2021年广东粤菜美食街名单，街上既有广府家常菜，也有东南亚风味。",
+      "access": "从北京路步行，地图标惠福东路靠近北京路的食街。停留时间含用餐。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.275344,
+        "lat": 23.127731,
+        "poi_name": "惠福东风味食街(北京路步行街店)",
+        "baidu_uid": "1837e6c360d665a590114c98",
+        "address": "惠福东路(北京路地铁站B口步行430米)"
+      },
+      "image": {
+        "file": "data/惠福东路/photos/report.jpg",
+        "caption": "越秀区融媒体中心报道中的惠福东路食店门面。",
+        "original_url": "https://huacheng.gz-cmc.com/upload/news/image/2022/02/23/1645579573321010271.jpg",
+        "article_url": "https://huacheng.gz-cmc.com/pages/2022/02/23/75f30a8511904d329f3e3a2d80c69db6.html"
+      },
+      "sources": [
+        {
+          "title": "全市唯一！北京路惠福美食花街入选广东省粤菜美食街！",
+          "url": "https://huacheng.gz-cmc.com/pages/2022/02/23/75f30a8511904d329f3e3a2d80c69db6.html"
+        }
+      ]
+    },
+    {
+      "id": "wenming",
+      "name": "文明路",
+      "district": "越秀",
+      "area": "越秀老城",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        25,
+        45
+      ],
+      "description": "文明路适合作为午饭后的短停。沿街可以找芝麻糊、糖水、炖品，也可以试一碗手濑的水菱角。水菱角用米浆制成，因形似菱角而得名，吃的是米香和柔韧口感。",
+      "history": "这段街道的饮食史也写在店铺的变迁里。2024年百花甜品店结业的消息引来街坊重访，同年广州日报在文明路记录了西关水菱角制作技艺。两篇报道放在一起，能看到老店更迭和手艺延续的不同侧面。",
+      "access": "从北京路东侧步行。图片记录的是报道当天的店面，按当天营业情况挑店。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.276247,
+        "lat": 23.127492,
+        "poi_name": "文明路",
+        "baidu_uid": "f94b970e1f03dea0accb66ca",
+        "address": "广东省广州市越秀区"
+      },
+      "image": {
+        "file": "data/文明路/photos/report.jpg",
+        "caption": "广州日报记者廖靖文拍摄的百花甜品店，2024年结业消息发布当晚的现场资料照。",
+        "original_url": "https://oss.gz-cmc.com/pgcr/root/huacheng/upload/news/image/2024/03/28/1711604797855027813.jpg?x-oss-process=style/content",
+        "article_url": "https://huacheng.gz-cmc.com/pages/2024/03/28/SF117480271b8f37ae948a4327b8da2e.html"
+      },
+      "sources": [
+        {
+          "title": "文明路百花甜品店突然宣布即时结业 店员称当晚才知道",
+          "url": "https://huacheng.gz-cmc.com/pages/2024/03/28/SF117480271b8f37ae948a4327b8da2e.html"
+        },
+        {
+          "title": "没来过广州都想不到，筷子居然能这么用！吃货已跪",
+          "url": "https://huacheng.gz-cmc.com/pages/2024/10/04/3e4e570f13884c2f969aefb05090e148.html"
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "name": "广东省博物馆",
+      "district": "天河",
+      "area": "珠江新城与广州塔",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        90,
+        150
+      ],
+      "description": "珠江新城馆区外形像一只雕刻过的漆盒。初访可以围绕广东历史文化看外贸、港口和日常生活，再选潮州木雕或端砚深入看一类工艺。若同行人喜欢地理和动植物，可以把后一段换成自然资源展。",
+      "history": "广东省博物馆于1959年正式开放，后来形成珠江新城与文明路两个馆区。珠江新城馆的外观取意传统漆盒，内部空间借鉴层层套叠的象牙球。逛完展厅再回头看外墙的镂空，会更容易理解建筑的构思。",
+      "access": "地图标珠江东路2号馆区，从APM线大剧院站步行。先查馆方当日预约与开馆安排，参观后可步行到花城广场。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.332975,
+        "lat": 23.120486,
+        "poi_name": "广东省博物馆",
+        "baidu_uid": "cafd14cc2ee495f78d1a8941",
+        "address": "广州市天河区珠江东路2号"
+      },
+      "image": {
+        "file": "data/广东省博物馆/photos/report.jpg",
+        "caption": "广东省博物馆公开报道中的外语志愿讲解现场。",
+        "original_url": "https://www.gdmuseum.org.cn/upload/cn/image/2026-11/1795782614580.jpg",
+        "article_url": "https://www.gdmuseum.org.cn/cn/col48/18238"
+      },
+      "sources": [
+        {
+          "title": "广东省博物馆 · 本馆概况",
+          "url": "https://www.gdmuseum.org.cn/col6/index"
+        },
+        {
+          "title": "广东省博物馆 · 外语志愿服务项目",
+          "url": "https://www.gdmuseum.org.cn/cn/col48/18238"
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "name": "花城广场",
+      "district": "天河",
+      "area": "珠江新城与广州塔",
+      "itinerary": "傍晚备选",
+      "visit_minutes": [
+        30,
+        50
+      ],
+      "description": "在珠江新城，两侧高楼之间的开阔步行空间就是花城广场。由北向南走，广东省博物馆、图书馆和大剧院在两旁陆续出现，广州塔则一直在视线前方。南段适合在天还亮时取景。",
+      "history": "花城广场在2010年广州亚运会前后成为新中轴线的公共空间。相比北京路沿线保存在地下的古城中轴，这里的轴线可以从广场直接望过珠江，两者正好放在同一天体验。",
+      "access": "地铁珠江新城站或APM线花城大道站步行。拍塔可向南走到靠近海心沙的一端。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.331127,
+        "lat": 23.125752,
+        "poi_name": "花城广场",
+        "baidu_uid": "8a38cd990b3269ffb320a8c9",
+        "address": "广州市天河区花城大道89号"
+      },
+      "image": {
+        "file": "data/花城广场/photos/report.jpg",
+        "caption": "广州日报大洋网“塔映花城”专题海报，展示新中轴线沿线景观。",
+        "original_url": "https://dayooimg.dayoo.com/www/202508/04/54856447_57b87ba6-6534-48fb-a7a7-771254b7f568_zsize.png",
+        "article_url": "https://news.dayoo.com/guangzhou/202508/04/139995_54856447.htm"
+      },
+      "sources": [
+        {
+          "title": "2025羊城八景之“塔映花城”：优雅“小蛮腰”，广州最醒目的城市名片_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202508/04/139995_54856447.htm"
+        }
+      ]
+    },
+    {
+      "id": "haixin",
+      "name": "海心沙亚运公园",
+      "district": "天河",
+      "area": "珠江新城与广州塔",
+      "itinerary": "傍晚备选",
+      "visit_minutes": [
+        30,
+        50
+      ],
+      "description": "从花城广场南端步行到海心沙，视线会从楼间转向水面。岛上可看亚运看台的大尺度顶棚，对岸是广州塔。傍晚同一位置可以先拍江水与天空，再等两岸建筑亮灯。",
+      "history": "海心沙是珠江中的江心岛，2010年广州亚运会开幕式就在这里举行。新华社留下开幕前工人清洁看台的现场记录。今天看台和沿水展开的空间，仍能帮助辨认当年以城市和江面为背景的会场布局。",
+      "access": "APM线海心沙站，或从花城广场步行。遇活动管控可在花城广场南端看塔。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.331341,
+        "lat": 23.117312,
+        "poi_name": "海心沙亚运公园",
+        "baidu_uid": "b2809cc01cbcea85593ac820",
+        "address": "广州市天河区临江大道南侧"
+      },
+      "image": {
+        "file": "data/海心沙亚运公园/photos/report.jpg",
+        "caption": "海心沙亚运看台及顶棚工程照片，上海太阳膜结构有限公司公开项目资料。",
+        "original_url": "https://www.taiyokogyo.com.cn/taiyo1/wp-content/uploads/slider/cache/184e88b00d740954a284d12a84a5f403/d.jpg",
+        "article_url": "https://www.taiyokogyo.com.cn/index.php/2024/10/12/haixinsha-bleacher-canopy/"
+      },
+      "sources": [
+        {
+          "title": "广州海心沙看台顶棚及南北翼膜结构 – 上海太阳膜结构有限公司",
+          "url": "https://www.taiyokogyo.com.cn/index.php/2024/10/12/haixinsha-bleacher-canopy/"
+        },
+        {
+          "title": "图文：海心沙完善细节静待亚运开幕 看台上保洁-搜狐体育",
+          "url": "https://gz2010.sohu.com/20101110/n277512324.shtml"
+        },
+        {
+          "title": "2025羊城八景之“塔映花城”：优雅“小蛮腰”，广州最醒目的城市名片_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202508/04/139995_54856447.htm"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "广州塔",
+      "district": "海珠",
+      "area": "珠江新城与广州塔",
+      "itinerary": "傍晚观景目标",
+      "visit_minutes": [
+        20,
+        40
+      ],
+      "description": "在海心沙看广州塔，视野里有整座塔、江面和两岸建筑。塔身细腰来自外部网格向上扭转形成的轮廓。想看整个城市的街道和水系，则可另行购票登塔，把这一项单独算进时间。",
+      "history": "广州塔在2010年广州亚运会前后投入使用，塔高600米。它位于珠江南岸，与北岸的海心沙和花城广场共同组成广州新中轴线最容易辨认的一段。",
+      "access": "这个点标塔身位置。推荐的20–40分钟是从北岸看塔和拍照，可与海心沙重叠计算。登塔需过江到广州塔站，另留购票、候梯和参观时间。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.331075,
+        "lat": 23.112047,
+        "poi_name": "广州塔",
+        "baidu_uid": "45d8aa46648681673a13fd63",
+        "address": "广东省广州市海珠区阅江西路222号(广州塔站B出口170米左右)"
+      },
+      "image": {
+        "file": "data/广州塔/photos/report.jpg",
+        "caption": "广州日报大洋网报道中的广州塔与珠江两岸夜景。",
+        "original_url": "https://dayooimg.dayoo.com/www/202508/04/54856447_e0c6d1bb-6ec5-4217-a5ea-52f94f2499ef_zsize.jpg",
+        "article_url": "https://news.dayoo.com/guangzhou/202508/04/139995_54856447.htm"
+      },
+      "sources": [
+        {
+          "title": "2025羊城八景之“塔映花城”：优雅“小蛮腰”，广州最醒目的城市名片_广州日报大洋网",
+          "url": "https://news.dayoo.com/guangzhou/202508/04/139995_54856447.htm"
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "黄埔军校旧址纪念馆",
+      "district": "黄埔",
+      "area": "长洲岛",
+      "itinerary": "第二天候选",
+      "visit_minutes": [
+        90,
+        120
+      ],
+      "description": "长洲岛上的参观重点是校本部。先在校门看“陆军军官学校”题字，再进院内看学生宿舍、自习室和政治部的复原陈列。看完校史后去看饭厅和俱乐部，会比只记人名更容易想象师生一天的生活。",
+      "history": "军校创建于1924年，是第一次国共合作时期的重要学校。校本部在1938年遭轰炸，今天所见主要建筑按旧貌重建。2024年建校百年时，馆方依据师生日记、书信和影像更新了二十余处复原场景。",
+      "access": "地铁7号线长洲站后仍需接驳到军校路170号。市区往返建议按半天安排，出发前核对纪念馆当日入馆安排。",
+      "location": {
+        "crs": "BD-09",
+        "lng": 113.431415,
+        "lat": 23.09219,
+        "poi_name": "黄埔军校旧址纪念馆",
+        "baidu_uid": "fa01e937bed4e44a764ff182",
+        "address": "广东省广州市黄埔区军校路170号"
+      },
+      "image": {
+        "file": "data/黄埔军校旧址纪念馆/photos/report.jpg",
+        "caption": "校门上的“陆军军官学校”题字，图片见《当代中国》黄埔军校专题。",
+        "original_url": "https://www.ourchinastory.com/images/content/roadtoguangzhou/2022/09/當代中國-粵港澳大灣區-樂活灣區-直通廣州-黄埔軍校舊址紀念館2_x1.jpg",
+        "article_url": "https://www.ourchinastory.com/cn/9519/"
+      },
+      "sources": [
+        {
+          "title": "当代中国 · 黄埔军校旧址纪念馆",
+          "url": "https://www.ourchinastory.com/cn/9519/"
+        },
+        {
+          "title": "黄埔军校旧址纪念馆重新开馆",
+          "url": "https://zsrbapp.zsnews.cn/home/content/newsContent/1/641176"
+        }
+      ]
+    }
+  ]
+}

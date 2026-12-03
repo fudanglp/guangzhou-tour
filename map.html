@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广州景点地图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#203b39;font:16px/1.6 'Inter','Noto Sans CJK SC',sans-serif}main{display:grid;grid-template-columns:330px 1fr;height:100dvh}aside{overflow:auto;padding:32px 24px;border-right:1px solid #ddd6c8}h1{font: bold 34px/1.3 'Noto Serif CJK SC',serif;margin:0 0 6px}header p{font-size:14px;color:#58655e;margin:4px 0 18px}label{font-size:13px}select{display:block;width:100%;border:1px solid #929c8c;border-radius:6px;background:#fffdf6;padding:8px;font:inherit;color:inherit;margin:4px 0 20px}h2{font-size:15px;margin:16px 0 4px;color:#765737}button{font:inherit;color:inherit;cursor:pointer}nav button{display:flex;align-items:center;gap:9px;text-align:left;border:0;background:transparent;width:100%;padding:4px 0}nav button:hover,nav button:focus{background:#e5eadc}nav button span{display:inline-grid;place-items:center;min-width:26px;border-radius:4px;color:white;font:600 13px/22px monospace}#canvas{position:relative;min-height:0}#map{height:100%;width:100%}#notice{position:absolute;left:12px;top:12px;padding:8px 14px;background:white;border-radius:5px}#notice[hidden]{display:none}#detail{position:absolute;right:16px;top:16px;width:min(315px,90%);max-height:80%;overflow:auto;background:#fffdf7;padding:16px;border-radius:8px;box-shadow:0 4px 22px #183b3726}#detail img{width:100%;max-height:145px;object-fit:contain;background:#eee9dc}#detail p{font-size:14px}#detail button{float:right;border:none;background:#e8e9df}#detail h2{font-size:20px;margin:0 0 8px}a{color:#215c54}@media(max-width:700px){main{display:flex;flex-direction:column}aside{height:30dvh;padding:12px 16px}h1{font-size:23px}#canvas{flex:1}select{margin-bottom:6px}header p{margin:0}}
+</style></head>
+<body><main><aside><header><h1>广州景点地图</h1><p>西关早茶、老城街巷与珠江两岸</p></header><label>查看片区<select id="area"><option value="">全城总览</option></select></label><nav aria-label="景点"></nav></aside><section id="canvas"><div id="map" aria-label="百度地图"></div><div id="notice" role="status">正在加载百度地图…</div><article id="detail" hidden></article></section></main>
+<script>
+const area = document.querySelector('#area');
+const nav = document.querySelector('nav');
+const detail = document.querySelector('#detail');
+const notice = document.querySelector('#notice');
+const colors = {'西关与沙面':'#17695d','越秀老城':'#92532e','珠江新城与广州塔':'#305887','长洲岛':'#853e55'};
+let places, map;
+function point(place) { return new BMap.Point(place.location.lng, place.location.lat); }
+function textNode(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+function showPlace(p) {
+  map.centerAndZoom(point(p), 17);
+  const close = textNode('button','关闭');
+  close.onclick = () => {detail.hidden = true;};
+  const img = document.createElement('img');
+  img.src = p.image.file;
+  img.alt = p.image.caption;
+  const link = textNode('a','查看配图出处');
+  link.href = p.image.article_url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  detail.replaceChildren(close,textNode('h2',p.name),img,textNode('small',p.image.caption),textNode('p',`${p.itinerary} · ${p.visit_minutes.join('–')} 分钟`),textNode('p',p.description),textNode('p',p.history),textNode('p',p.access),link);
+  detail.hidden = false;
+}
+function addLabel(position,text,color,action,offset) {
+  const label = new BMap.Label(text,{position,offset:new BMap.Size(...offset)});
+  label.setStyle({background:color,color:'#fff',border:'2px solid #fff',borderRadius:'6px',padding:'4px 8px',font:'bold 14px/20px sans-serif',boxShadow:'0 2px 6px #0004',cursor:'pointer'});
+  map.addOverlay(label);
+  label.addEventListener('click',action);
+}
+function render() {
+  detail.hidden = true;
+  nav.replaceChildren();
+  map.clearOverlays();
+  const shown = places.filter(p=>!area.value || p.area===area.value);
+  const points = shown.map(point);
+  const view = map.getViewport(points,{margins:[70,160,70,60]});
+  map.centerAndZoom(view.center,Math.min(view.zoom,17));
+  for (const group of Object.keys(colors)) {
+    const members = shown.filter(p=>p.area===group);
+    if (!members.length) continue;
+    nav.append(textNode('h2',group));
+    if (!area.value) {
+      addLabel(point(members[0]),group==='长洲岛'?'黄埔军校 · 长洲岛':group,colors[group],()=>{area.value=group;render();},[-12,-12]);
+    }
+    for (const p of members) {
+      const n = String(places.indexOf(p)+1).padStart(2,'0');
+      const btn = document.createElement('button');
+      const badge = textNode('span',n);
+      badge.style.background=colors[group];
+      btn.append(badge,document.createTextNode(p.name));
+      btn.onclick=()=>{if(!area.value){area.value=group;render();}showPlace(p);};
+      nav.append(btn);
+      if (area.value) addLabel(point(p),n,colors[group],()=>showPlace(p),[-15,-13]);
+    }
+  }
+}
+async function start() {
+  const [config,data] = await Promise.all(['.config','places.json'].map(async file=>{
+    const response=await fetch(file,{cache:'no-store'});
+    if(!response.ok) throw Error(file);
+    return response.json();
+  }));
+  places=data.places;
+  for (const name of Object.keys(colors)) area.add(new Option(name,name));
+  const timer=setTimeout(()=>{notice.textContent='百度地图加载超时，请刷新，或查看项目中的地图截图。';},18000);
+  window.initMap=()=>{
+    map=new BMap.Map('map');
+    map.centerAndZoom(new BMap.Point(113.32,23.12),12);
+    map.enableScrollWheelZoom();
+    map.addControl(new BMap.NavigationControl({anchor:BMAP_ANCHOR_BOTTOM_RIGHT}));
+    map.addControl(new BMap.ScaleControl());
+    area.onchange=render;
+    render(); clearTimeout(timer);notice.hidden=true;
+  };
+  const sdk=document.createElement('script');
+  sdk.src='https://api.map.baidu.com/api?v=3.0&callback=initMap&ak='+encodeURIComponent(config.baiduMapAk);
+  sdk.onerror=()=>{clearTimeout(timer);notice.textContent='百度地图连接失败，请检查网络后刷新。';};
+  document.head.append(sdk);
+}
+start().catch(()=>{notice.textContent='请通过本地 HTTP 服务打开地图，并检查 .config 和 places.json。';});
+</script></body></html>
